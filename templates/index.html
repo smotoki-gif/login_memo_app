@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>名前とメールの登録・一覧</title>
+  <style>
+    body { font-family: sans-serif; max-width: 680px; margin: 40px auto; padding: 0 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    form { border: 1px solid #ccc; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input[type="text"], input[type="email"] { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 14px; padding: 8px 16px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    .msg { color: #0a6b2b; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2>名前とメールの登録・一覧</h2>
+    <div>
+      <span>ログイン中: <strong>{{ username }}</strong></span>
+      <a href="{{ url_for('logout') }}" style="margin-left: 12px;">ログアウト</a>
+    </div>
+  </div>
+
+  {% for message in get_flashed_messages() %}
+    <p class="msg">{{ message }}</p>
+  {% endfor %}
+
+  <form method="post">
+    <label>名前</label>
+    <input type="text" name="name" required>
+
+    <label>メールアドレス</label>
+    <input type="email" name="email" required>
+
+    <button type="submit">保存する</button>
+  </form>
+
+  <h3>登録一覧</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>名前</th>
+        <th>メールアドレス</th>
+        <th>登録日時</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in contacts %}
+      <tr>
+        <td>{{ item["id"] }}</td>
+        <td>{{ item["name"] }}</td>
+        <td>{{ item["email"] }}</td>
+        <td>{{ item["created_at"] }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">まだデータはありません。</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

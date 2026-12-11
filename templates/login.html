@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ログイン - 連絡先メモ</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 60px auto; padding: 0 16px; }
+    .box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 18px; cursor: pointer; }
+    .msg { color: #b00020; margin-bottom: 12px; }
+    .hint { color: #555; font-size: 0.9em; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ログイン</h2>
+    {% for message in get_flashed_messages() %}
+      <p class="msg">{{ message }}</p>
+    {% endfor %}
+    <form method="post">
+      <label>ユーザーID</label>
+      <input type="text" name="username" required autofocus>
+
+      <label>パスワード</label>
+      <input type="password" name="password" required>
+
+      <button type="submit">ログイン</button>
+    </form>
+    <p class="hint">テスト用：ID <code>admin</code> / パスワード <code>pass1234</code></p>
+  </div>
+</body>
+</html>
