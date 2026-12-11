@@ -7,9 +7,9 @@ app = Flask(__name__)
 # セッション（ログイン状態の保持）用の秘密鍵（学習用。本番では環境変数などに変更します）
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 
-# 学習用の仮ログイン情報（必要に応じて変更してください）
-DEMO_USER = "admin"
-DEMO_PASS = "pass1234"
+# ログイン情報（環境変数で上書き可能。未設定時は学習用の初期値を使用）
+DEMO_USER = os.environ.get("APP_USER", "admin")
+DEMO_PASS = os.environ.get("APP_PASS", "pass1234")
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "app.db")
 
@@ -105,7 +105,10 @@ def index():
     return render_template("index.html", contacts=rows, username=session.get("username"))
 
 
+# Gunicorn などの本番サーバーから起動された場合でもテーブルを作成する
+init_db()
+
+
 if __name__ == "__main__":
-    init_db()
     # WSL2からWindows側のブラウザでも開きやすいよう 0.0.0.0 で起動
     app.run(host="0.0.0.0", port=5000, debug=True)
